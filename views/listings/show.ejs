@@ -1,0 +1,106 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust</title>
+</head> -->
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <div class="row mt-3">
+            <div class="col-8 offset-3">
+                <h3>
+                    <%= listing.title %>
+                </h3>
+            </div>
+            <div class="card col-6 offset-3 show-card listing-card">
+                <img src="<%= listing.image.url %>" class="card-img-top show-image" alt="listing_image">
+                <div class="card-body">
+                    <p class="card-text">Owned by <i>
+                            <%=listing.owner.username %>
+                        </i></p>
+                    <p class="card-text">
+                        <%= listing.description %>
+                    </p>
+                    <p class="card-text"> &#8377; <%= listing.price ? listing.price.toLocaleString("en-IN")
+                            : "Price not available" %>
+                    </p>
+                    <p class="card-text">
+                        <%= listing.location %>
+                    </p>
+                    <p class="card-text">
+                        <%= listing.country %>>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+        <!-- Authorization using passport user id and curruser with owner -->
+        <% if(currUser && currUser._id.equals(listing.owner._id)){ %>
+            <div class="btns">
+                <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit</a>
+
+                <form method="POST" action="/listings/<%=listing._id %>?_method=DELETE">
+                    <button class="btn btn-dark offset-5">Delete</button>
+                </form>
+                <!-- creating form for review -->
+
+            </div>
+            <%}%>
+                <hr>
+                
+                    <div class="col-8 offset-3 mt-4 mb-4">
+                        <% if(currUser){ %>
+                        <h4>Leave a review</h4>
+                        <form action="/listings/<%=listing.id%>/reviews" method="POST" novalidate
+                            class="needs-validation">
+                            <!-- label for rating 1 to 5-->
+                            <div>
+                                <label for="rating" class="form-label">Rating</label>
+                                <input type="range" min="1" max="5" id="rating" name="review[rating]"
+                                    class="form-range">
+                            </div>
+                            
+                            <hr>
+                            <!-- label for comments -->
+                            <div class="mb-3 mt-3">
+                                <label for="comment" class="form-label"><b>Comments</b></label>
+                                <textarea class="form-control" name="review[comment]" id="comment" rows="5" cols="30"
+                                    required></textarea>
+                                <div class="invalid-feedback">plese add sum comment for feedback</div>
+                            </div>
+                            <button class="btn btn-outline-dark">Submit</button>
+                        </form>
+                        <%}%>
+                            <!-- show review  with ejs template-->
+                            <hr>
+
+                            <p><b>All reviews</b></p>
+
+                            <div class="row">
+                                <% for(review of listing.reviews){ %>
+                                    <div class="card col-4 ms-3 mb-2 mt-1">
+                                        <div class="card-body">
+                                            <h5 class="card-title">@<%=review.author.username%></h5>
+                                            <p class="card-text">
+                                                <%= review.comment%>
+                                            </p>
+                                            <p class="card-text">
+                                                <%= review.rating%> stars
+                                            </p>
+                                        </div>
+                                        <!-- one to many relationship that why here listing id and review id are  -->
+                                        <form action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE"
+                                            method="POSt">
+                                            <button class="btn btn-sm btn-dark mb-2 mt-2">Delete</button>
+                                        </form>
+                                    </div>
+                                    <%}%>
+                            </div>
+                            <!-- create a for loop that print the data of e -->
+
+                    </div>
+
+    </body>

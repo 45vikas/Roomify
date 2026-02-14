@@ -1,0 +1,88 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust</title>
+</head> -->
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <!-- this from save data inside the db when click on create new with post request after subbmitted -->
+        <div class="row mt-3">
+            <div class="col-6 offset-2">
+
+                <h2>Create a new listings</h2>
+                <form action="/listings" method="POST" class="needs-validation"  novalidate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">ENTER TITLE</label>
+                        <input type="text" name="listing[title]" placeholder="Add a Catchy title" id="title"
+                            class="form-control" required>
+                        <!-- adding class valid-feedback for showing message if valid data inside the form-->
+                        <div class="valid-feedback">Title looks good</div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="desc" class="form-label">Enter decription</label>
+                        <textarea id="desc" class="form-control" type="text" name="listing[description]"
+                            required></textarea>
+                        <!-- adding class valid-feedback for showing message if valid data inside the form-->
+                        <div class="invalid-feedback">Please enter a short description</div>
+
+                    </div>
+
+
+
+                    <div class="mb-3">
+                        <label for="img" class="form-label">Enter URL</label>
+                        <input id="img" class="form-control" type="text" name="listing[image][url]"
+                            placeholder="enter image URL/Link">
+                    </div>
+
+                      <!-- <div class="mb-3">
+                        <label for="img" class="form-label">Uplaod image</label>
+                        <input id="img" class="form-control" type="file" name="listing[image][url]">
+                    </div> -->
+
+
+                    <div class="row">
+                        <div class="mb-3 col-md-4 ">
+                            <label for="price" class="form-label">Enter price</label>
+                            <input id="price" class="form-control" type="text" name="listing[price]"
+                                placeholder="1200" required>
+                            <!-- adding class valid-feedback for showing message if valid data inside the form-->
+                            <div class="invalid-feedback">Price should be valid</div>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="country" class="form-label">Enter country</label>
+                            <input id="country" class="form-control" type="text" name="listing[country]"
+                                placeholder="India" required>
+                            <!-- adding class valid-feedback for showing message if valid data inside the form-->
+                            <div class="invalid-feedback">Country should be valid</div>
+
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="mb-3">
+                        <label for="loc" class="form-label">Enter location</label>
+                        <input id="loc" class="form-control" type="location" placeholder="Deoria, UP"
+                            name="listing[location]" required>
+                        <!-- adding class valid-feedback for showing message if valid data inside the form-->
+                        <div class="invalid-feedback">location should be valid </div>
+                    </div>
+
+
+
+
+
+                    <button class="btn btn-dark add-btn mb-3">Add</button>
+
+                </form>
+            </div>
+        </div>
+    </body>
+    <!-- </html> -->
